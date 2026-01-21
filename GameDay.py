@@ -56,15 +56,19 @@ for league in leagues:
 
             if target_team in name_0:
                 my_score = team_0['score']
+                my_record = team_0.get('records', [{}])[0].get('summary', 'N/A')
                 opp_name = name_1
                 opp_score = team_1['score']
+                opp_record = team_1.get('records', [{}])[0].get('summary', 'N/A')
             else:
                 my_score = team_1['score']
+                my_record = team_1.get('records', [{}])[0].get('summary', 'N/A')
                 opp_name = name_0
                 opp_score = team_0['score']
+                opp_record = team_0.get('records', [{}])[0].get('summary', 'N/A')
                 
             print(f"Date/Status: {game_status}")
             print(f"Location: {location}")
-            print(f"{target_team}: {my_score}")
-            print(f"Opponent: {opp_name} ({opp_score})")
+            print(f"{target_team}: {my_score} ({my_record})")
+            print(f"Opponent: {opp_name} ({opp_score}) ({opp_record})")
             print("--------------------------------")
