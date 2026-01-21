@@ -52,7 +52,8 @@ for league in leagues:
         
         if target_team in name_0 or target_team in name_1:
             game_status = game['status']['type']['shortDetail']
-            
+            location = matchup['venue']['fullName']
+
             if target_team in name_0:
                 my_score = team_0['score']
                 opp_name = name_1
@@ -63,6 +64,7 @@ for league in leagues:
                 opp_score = team_0['score']
                 
             print(f"Date/Status: {game_status}")
+            print(f"Location: {location}")
             print(f"{target_team}: {my_score}")
             print(f"Opponent: {opp_name} ({opp_score})")
             print("--------------------------------")
