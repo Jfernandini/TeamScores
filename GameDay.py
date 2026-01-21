@@ -19,6 +19,17 @@ leagues = [
     }
 ]
 
+response = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard")
+data = response.json()
+
+print(f"Total games today: {len(data['events'])}")
+
+for game in data['events']:
+    team_0 = game['competitions'][0]['competitors'][0]['team']['displayName']
+    team_1 = game['competitions'][0]['competitors'][1]['team']['displayName']
+    print(f"{team_0} vs {team_1}")
+
+
 # Loop through each league
 for league in leagues:
     print(f"\n===== {league['name']} =====")
