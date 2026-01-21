@@ -1,33 +1,31 @@
 import requests
+from datetime import date, datetime
+
+today = date.today().strftime("%Y%m%d")
+now = datetime.now()
+
 
 # Define all leagues, their API endpoints, and target teams
 leagues = [
     {
         "name": "NFL",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+        "url": f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={today}",
         "target_team": "Giants"
     },
     {
         "name": "NBA",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251228",
+        "url": f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={today}",
         "target_team": "76ers"
     },
     {
         "name": "NCAA",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+        "url": f"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={today}",
         "target_team": "Gonzaga"
     }
 ]
 
 response = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard")
 data = response.json()
-
-print(f"Total games today: {len(data['events'])}")
-
-for game in data['events']:
-    team_0 = game['competitions'][0]['competitors'][0]['team']['displayName']
-    team_1 = game['competitions'][0]['competitors'][1]['team']['displayName']
-    print(f"{team_0} vs {team_1}")
 
 
 # Loop through each league
@@ -38,6 +36,11 @@ for league in leagues:
     data = response.json()
     target_team = league['target_team']
     
+    if 'events' not in data:
+        print(f"No 'events' key found for {league['name']}")
+        continue
+
+
     for game in data['events']:
         matchup = game['competitions'][0]
         
